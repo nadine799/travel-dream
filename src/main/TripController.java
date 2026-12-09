@@ -1,0 +1,48 @@
+package com.example.travel.dream;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+public class TripController {
+
+    private final BookingRepository bookingRepository;
+
+    public TripController(BookingRepository bookingRepository) {
+        this.bookingRepository = bookingRepository;
+    }
+
+    @GetMapping("/api/trips")
+    public List getTrips() {
+        return List.of(
+                Map.of("region", "Nord", "title", "Tunis, la Médina", "price", "180 DT", "description", "Souks, mosquée Zitouna et maisons d'hôtes restaurées."),
+                Map.of("region", "Nord", "title", "Sidi Bou Saïd", "price", "210 DT", "description", "Ruelles blanches, portes bleues et vue sur le golfe."),
+                Map.of("region", "Nord", "title", "Bizerte", "price", "240 DT", "description", "Vieux port, plages et lac d'Ichkeul."),
+                Map.of("region", "Nord", "title", "Tabarka", "price", "290 DT", "description", "Plongée, forêts de chêne-liège et fort génois."),
+                Map.of("region", "Nord", "title", "Hammamet", "price", "320 DT", "description", "Plages, médina et jardins de jasmin."),
+                Map.of("region", "Nord", "title", "Kairouan", "price", "190 DT", "description", "La plus ancienne mosquée du Maghreb et les makrouds frais."),
+                Map.of("region", "Sud", "title", "Djerba", "price", "450 DT", "description", "Plages blanches, Houmt Souk et artisanat."),
+                Map.of("region", "Sud", "title", "Tozeur", "price", "380 DT", "description", "Oasis de palmiers et Chott el-Jrid.")
+        );
+    }
+
+    @PostMapping("/api/book")
+    public Map bookTrip(@RequestBody Map data) {
+        Booking b = new Booking();
+        b.setDestination((String) data.get("destination"));
+        b.setClientName((String) data.get("clientName"));
+        b.setClientEmail((String) data.get("clientEmail"));
+        bookingRepository.save(b);
+
+        return Map.of("message", "Merci " + b.getClientName() + " ! Votre réservation pour " + b.getDestination() + " est enregistrée.");
+    }
+
+    @GetMapping("/api/bookings")
+    public List getAllBookings() {
+        return bookingRepository.findAll();
+    }
+}
