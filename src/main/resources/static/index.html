@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <title>Travel Dream</title>
+</head>
+<body>
+<div class="topbar">Travel Dream, voyages en Tunisie — contact@traveldream.tn</div>
+
+<header>
+    <a href="#top">Voyage Tunisie</a>
+    <nav>
+        <a href="#book">Réserver</a>
+        <a href="#places">Destinations</a>
+    </nav>
+</header>
+
+<main id="top">
+    <section class="hero">
+        <h1>La Tunisie vous attend, de la mer au désert</h1>
+        <p>Découvrez des destinations dans votre pays.</p>
+    </section>
+
+    <section id="places">
+        <h2>Destinations</h2>
+        <div id="trips-container">Chargement des destinations...</div>
+    </section>
+
+    <section id="book" style="max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid #f4c430; border-radius: 10px;">
+        <h2>Réserver un voyage</h2>
+        <form id="booking-form">
+            <label>Destination :
+                <input type="text" id="destination" name="destination" placeholder="Choisissez une ville ci-dessus" required readonly>
+            </label>
+            <label>Votre nom :
+                <input type="text" id="clientName" name="clientName" placeholder="Ex: Nadine" required>
+            </label>
+            <label>Votre email :
+                <input type="email" id="clientEmail" name="clientEmail" placeholder="exemple@email.com" required>
+            </label>
+            <button type="submit">Confirmer la réservation</button>
+        </form>
+        <p id="booking-message"></p>
+    </section>
+</main>
+
+<script>
+    fetch('/api/trips')
+        .then(response => response.json())
+        .then(trips => {
+            const container = document.getElementById('trips-container');
+            container.innerHTML = '';
+
+            ['Nord', 'Sud'].forEach(region => {
+                const title = document.createElement('h3');
+                title.textContent = region;
+                container.appendChild(title);
+
+                trips.filter(t => t.region === region).forEach(trip => {
+                    const article = document.createElement('article');
+                    article.innerHTML = `
+                            <h4>${trip.title} — <strong>${trip.price}</strong></h4>
+                            <p>${trip.description}</p>
+                            <button type="button" onclick="choisirDestination('${trip.title} (${trip.price})')">Réserver</button>
+                        `;
+                    document.getElementById('booking-form').addEventListener('submit', function(e) {
+                        e.preventDefault();
+
+                        const data = {
+                            destination: document.getElementById('destination').value,
+                            clientName: document.getElementById('clientName').value,
+                            clientEmail: document.getElementById('clientEmail').value
+                        };
+
+                        fetch('/api/book', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        })
+                            .then(response => response.json())
+                            .then(result => {
+                                const msg = document.getElementById('booking-message');
+                                msg.textContent = result.message;
+                                msg.style.color = '#4ade80';
+                                document.getElementById('booking-form').reset();
+                            });
+                    });
+                    container.appendChild(article);
+                });
+            });
+        });
+
+    function choisirDestination(nom) {
+        document.getElementById('destination').value = nom;
+        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>

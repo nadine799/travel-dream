@@ -1,0 +1,288 @@
+/* ===== Couleurs (thème sombre et doré) ===== */
+:root {
+  --fond: #0e1620;
+  --carte: #17222e;
+  --nuit: #070c12;
+  --or: #c9a24b;
+  --or-clair: #e2c27a;
+  --texte: #ece6d8;
+  --gris: #9aa5ad;
+  --ligne: #2a3846;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  line-height: 1.5;
+}
+
+/* ===== Barre du haut ===== */
+.topbar {
+  background: var(--nuit);
+  color: var(--or-clair);
+  font-size: .85rem;
+  text-align: center;
+  padding: .5rem 1rem;
+  border-bottom: 1px solid var(--ligne);
+}
+
+/* ===== Header ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 2rem;
+  padding: .9rem 2rem;
+  background: var(--nuit);
+  border-bottom: 1px solid var(--or);
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--or);
+  text-decoration: none;
+}
+nav { display: flex; gap: 1.6rem; }
+nav a {
+  color: var(--texte);
+  font-weight: 600;
+  text-decoration: none;
+}
+nav a:hover { color: var(--or); }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 1.5rem 6.5rem;
+  text-align: center;
+  color: var(--texte);
+  background:
+    linear-gradient(rgba(7,12,18,.4), rgba(7,12,18,.7));
+    background-image : url("./image8.jpg ");
+    linear-gradient (135deg, #070c12 0%, #14283a 55%, #4a3a17 100%);
+}
+.hero h1 {
+  max-width: 800px;
+  margin: 0 auto .8rem;
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  color: var(--or-clair);
+}
+.hero p { font-size: 1.15rem; }
+
+/* ===== Barre de recherche ===== */
+.search {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.6fr auto;
+  max-width: 1050px;
+  margin: -3.2rem auto 0;
+  background: var(--carte);
+  border: 1px solid var(--or);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  overflow: hidden;
+}
+.search label {
+  display: flex;
+  flex-direction: column;
+  padding: .8rem 1rem;
+  font-size: .8rem;
+  color: var(--gris);
+  border-right: 1px solid var(--ligne);
+}
+.search input, .search select {
+  margin-top: .2rem;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--texte);
+  background: transparent;
+  color-scheme: dark;
+}
+.search select option { background: var(--carte); }
+.search button {
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0 2rem;
+  background: var(--or);
+  color: var(--nuit);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search button:hover { background: var(--or-clair); }
+
+/* ===== Sections ===== */
+#places, #hotels {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 1rem 1rem;
+}
+h2 {
+  text-align: center;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: var(--or-clair);
+}
+.sub { text-align: center; color: var(--gris); margin: .3rem 0 1.5rem; }
+h3 {
+  margin: 2rem 0 1rem;
+  padding-bottom: .4rem;
+  color: var(--or);
+  border-bottom: 1px solid var(--or);
+}
+
+/* ===== Cartes ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.3rem;
+}
+article {
+  overflow: hidden;
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  display: flex;
+  flex-direction: column;
+}
+.photo {
+  position: relative;
+  height: 180px;
+  background-color: #223140;
+  background-size: cover;
+  background-position: center;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(7,12,18,.6));
+}
+.body { padding: 1rem 1.1rem 1.2rem; }
+article h4 { color: var(--texte); font-size: 1.1rem; margin-bottom: .3rem; }
+article p { color: var(--gris); font-size: .95rem; }
+
+button {
+  margin-top: .9rem;
+  padding: .55rem 1.3rem;
+  border: none;
+  border-radius: 4px;
+  background: var(--or);
+  color: var(--nuit);
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: var(--or-clair); }
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 3px solid var(--or-clair);
+  outline-offset: 2px;
+}
+
+/* ===== Hôtels ===== */
+.stars { color: var(--or); font-size: .9rem; white-space: nowrap; }
+.city { margin-bottom: .8rem; }
+.badge {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #8f2a2a;
+  color: var(--texte);
+  font-weight: 700;
+  font-size: .9rem;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.price small { display: block; color: var(--gris); font-size: .8rem; }
+.price strong { font-size: 1.6rem; color: var(--or-clair); }
+.btn-offer {
+  margin-top: 0;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+/* ===== Photos des cartes ===== */
+.p-tunis { background-image: url("images/tunis.svg"); }
+.p-sidi { background-image: url("images/sidi.svg"); }
+.p-bizerte { background-image: url("images/bizerte.svg"); }
+.p-tabarka { background-image: url("images/tabarka.svg"); }
+.p-hammamet { background-image: url("images/hammamet.svg"); }
+.p-kairouan { background-image: url("images/kairouan.svg"); }
+.p-djerba { background-image: url("images/djerba.svg"); }
+.p-tozeur { background-image: url("images/tozeur.svg"); }
+.p-hotel1 { background-image: url("images/hotel1.svg"); }
+.p-hotel2 { background-image: url("images/hotel2.svg"); }
+.p-hotel3 { background-image: url("images/hotel3.svg"); }
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 3.5rem;
+  padding: 1.5rem 1rem;
+  background: var(--nuit);
+  border-top: 1px solid var(--or);
+  color: var(--gris);
+  text-align: center;
+  font-size: .9rem;
+}
+
+/* ===== Tablette / Téléphone ===== */
+@media (max-width: 800px) {
+  .search { grid-template-columns: 1fr 1fr; margin: -2.5rem 1rem 0; }
+  .search label:first-child { grid-column: 1 / -1; }
+  .search label:nth-child(4) { grid-column: 1 / -1; }
+  .search button { grid-column: 1 / -1; padding: 1rem; }
+}
+@media (max-width: 520px) {
+  header { padding: .8rem 1rem; justify-content: center; }
+  nav { gap: 1.1rem; }
+  .hero { padding: 4rem 1rem 5rem; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* ===== Fenêtre de réservation + messages ===== */
+[hidden] { display: none !important; }
+dialog {
+  margin: auto;
+  width: min(90%, 380px);
+  padding: 1.5rem;
+  border: 1px solid var(--or);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--texte);
+}
+dialog::backdrop { background: rgba(0,0,0,.7); }
+dialog h3 { margin: 0 0 1rem; border: none; color: var(--or-clair); }
+dialog label { display: block; margin-bottom: .8rem; font-size: .85rem; color: var(--gris); }
+dialog input {
+  display: block; width: 100%; margin-top: .25rem; padding: .5rem;
+  border: 1px solid var(--ligne); border-radius: 4px;
+  background: var(--fond); color: var(--texte); font-size: 1rem; color-scheme: dark;
+}
+#modal-msg { margin-top: 1rem; color: var(--or-clair); }
+#modal-close { background: transparent; border: 1px solid var(--or); color: var(--or); margin-left: .5rem; }
+#no-result { text-align: center; color: var(--gris); margin: 2rem 1rem; }
