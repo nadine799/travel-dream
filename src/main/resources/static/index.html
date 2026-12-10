@@ -19,6 +19,7 @@
 
 <main id="top">
     <section class="hero">
+        <img src="/image/tunisie.jpg" alt="Tunisie" class="hero-img">
         <h1>La Tunisie vous attend, de la mer au désert</h1>
         <p>Découvrez des destinations dans votre pays.</p>
     </section>
@@ -28,8 +29,15 @@
         <div id="trips-container">Chargement des destinations...</div>
     </section>
 
-    <section id="book" style="max-width: 600px; margin: 40px auto; padding: 20px; border: 1px solid #f4c430; border-radius: 10px;">
+    <section id="book" class="booking-box">
         <h2>Réserver un voyage</h2>
+        <label>Catégorie d'hôtel :
+            <select id="hotelCategory" name="hotelCategory" required style="padding: 10px; border-radius: 6px; border: 1px solid #334155; background-color: #0b132b; color: #ffffff; font-size: 1rem;">
+                <option value="Hôtel 5 étoiles">Hôtel 5 étoiles (Luxe)</option>
+                <option value="Hôtel 4 étoiles">Hôtel 4 étoiles (Confort)</option>
+                <option value="Hôtel 3 étoiles">Hôtel 3 étoiles (Standard)</option>
+            </select>
+        </label>
         <form id="booking-form">
             <label>Destination :
                 <input type="text" id="destination" name="destination" placeholder="Choisissez une ville ci-dessus" required readonly>
@@ -47,6 +55,7 @@
 </main>
 
 <script>
+
     fetch('/api/trips')
         .then(response => response.json())
         .then(trips => {
@@ -58,37 +67,22 @@
                 title.textContent = region;
                 container.appendChild(title);
 
+                const grid = document.createElement('div');
+                grid.className = 'trips-grid';
+
                 trips.filter(t => t.region === region).forEach(trip => {
                     const article = document.createElement('article');
                     article.innerHTML = `
+                            <img src="${trip.image}" alt="${trip.title}" class="trip-img">
                             <h4>${trip.title} — <strong>${trip.price}</strong></h4>
                             <p>${trip.description}</p>
                             <button type="button" onclick="choisirDestination('${trip.title} (${trip.price})')">Réserver</button>
                         `;
-                    document.getElementById('booking-form').addEventListener('submit', function(e) {
-                        e.preventDefault();
+                    grid.appendChild(article);
 
-                        const data = {
-                            destination: document.getElementById('destination').value,
-                            clientName: document.getElementById('clientName').value,
-                            clientEmail: document.getElementById('clientEmail').value
-                        };
-
-                        fetch('/api/book', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(data)
-                        })
-                            .then(response => response.json())
-                            .then(result => {
-                                const msg = document.getElementById('booking-message');
-                                msg.textContent = result.message;
-                                msg.style.color = '#4ade80';
-                                document.getElementById('booking-form').reset();
-                            });
-                    });
-                    container.appendChild(article);
                 });
+
+                container.appendChild(grid);
             });
         });
 
@@ -96,6 +90,30 @@
         document.getElementById('destination').value = nom;
         document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
     }
+
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const data = {
+            destination: document.getElementById('destination').value,
+            clientName: document.getElementById('clientName').value,
+            clientEmail: document.getElementById('clientEmail').value,
+            hotelCategory: document.getElementById('hotelCategory').value,
+        };
+
+        fetch('/api/book', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.json())
+            .then(result => {
+                const msg = document.getElementById('booking-message');
+                msg.textContent = result.message;
+                msg.style.color = '#4ade80';
+                document.getElementById('booking-form').reset();
+            });
+    });
 </script>
 </body>
 </html>

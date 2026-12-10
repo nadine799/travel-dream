@@ -1,288 +1,196 @@
-/* ===== Couleurs (thème sombre et doré) ===== */
-:root {
-  --fond: #0e1620;
-  --carte: #17222e;
-  --nuit: #070c12;
-  --or: #c9a24b;
-  --or-clair: #e2c27a;
-  --texte: #ece6d8;
-  --gris: #9aa5ad;
-  --ligne: #2a3846;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  color: var(--texte);
-  background: var(--fond);
-  line-height: 1.5;
+  background-color: #0b132b;
+  color: #f8fafc;
+  line-height: 1.6;
 }
 
-/* ===== Barre du haut ===== */
 .topbar {
-  background: var(--nuit);
-  color: var(--or-clair);
-  font-size: .85rem;
+  background-color: #060b19;
+  color: #f4c430;
   text-align: center;
-  padding: .5rem 1rem;
-  border-bottom: 1px solid var(--ligne);
+  padding: 8px;
+  font-size: 0.9rem;
 }
 
-/* ===== Header ===== */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  background-color: #111c3a;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .5rem 2rem;
-  padding: .9rem 2rem;
-  background: var(--nuit);
-  border-bottom: 1px solid var(--or);
+  padding: 15px 40px;
+  border-bottom: 2px solid #f4c430;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--or);
+
+header a {
+  color: #f4c430;
   text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
 }
-nav { display: flex; gap: 1.6rem; }
+
 nav a {
-  color: var(--texte);
-  font-weight: 600;
-  text-decoration: none;
-}
-nav a:hover { color: var(--or); }
-
-/* ===== Hero ===== */
-.hero {
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 4rem 1.5rem 6.5rem;
-  text-align: center;
-  color: var(--texte);
-  background:
-    linear-gradient(rgba(7,12,18,.4), rgba(7,12,18,.7));
-    background-image : url("./image8.jpg ");
-    linear-gradient (135deg, #070c12 0%, #14283a 55%, #4a3a17 100%);
-}
-.hero h1 {
-  max-width: 800px;
-  margin: 0 auto .8rem;
-  font-size: clamp(1.9rem, 5vw, 3.2rem);
-  line-height: 1.15;
-  color: var(--or-clair);
-}
-.hero p { font-size: 1.15rem; }
-
-/* ===== Barre de recherche ===== */
-.search {
-  position: relative;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.6fr auto;
-  max-width: 1050px;
-  margin: -3.2rem auto 0;
-  background: var(--carte);
-  border: 1px solid var(--or);
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.5);
-  overflow: hidden;
-}
-.search label {
-  display: flex;
-  flex-direction: column;
-  padding: .8rem 1rem;
-  font-size: .8rem;
-  color: var(--gris);
-  border-right: 1px solid var(--ligne);
-}
-.search input, .search select {
-  margin-top: .2rem;
-  border: none;
-  outline: none;
+  color: #f8fafc;
+  margin-left: 20px;
   font-size: 1rem;
-  font-family: inherit;
-  color: var(--texte);
-  background: transparent;
-  color-scheme: dark;
+  font-weight: normal;
 }
-.search select option { background: var(--carte); }
-.search button {
-  border: none;
-  border-radius: 0;
-  margin: 0;
-  padding: 0 2rem;
-  background: var(--or);
-  color: var(--nuit);
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.search button:hover { background: var(--or-clair); }
 
-/* ===== Sections ===== */
-#places, #hotels {
-  max-width: 1100px;
+nav a:hover {
+  color: #f4c430;
+}
+
+main {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 3.5rem 1rem 1rem;
-}
-h2 {
-  text-align: center;
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-  color: var(--or-clair);
-}
-.sub { text-align: center; color: var(--gris); margin: .3rem 0 1.5rem; }
-h3 {
-  margin: 2rem 0 1rem;
-  padding-bottom: .4rem;
-  color: var(--or);
-  border-bottom: 1px solid var(--or);
+  padding: 25px 20px;
 }
 
-/* ===== Cartes ===== */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.3rem;
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
 }
+
+.hero-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid #f4c430;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  color: #f4c430;
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+}
+
+h2 {
+  color: #f4c430;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+h3 {
+  color: #f4c430;
+  font-size: 1.4rem;
+  margin: 25px 0 15px;
+  border-left: 4px solid #f4c430;
+  padding-left: 10px;
+}
+
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
 article {
-  overflow: hidden;
-  background: var(--carte);
-  border: 1px solid var(--ligne);
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  background-color: #162242;
+  border: 1px solid #2b3a67;
+  border-radius: 12px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, border-color 0.2s;
 }
-.photo {
-  position: relative;
+
+article:hover {
+  transform: translateY(-4px);
+  border-color: #f4c430;
+}
+
+.trip-img {
+  width: 100%;
   height: 180px;
-  background-color: #223140;
-  background-size: cover;
-  background-position: center;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
 }
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 40%, rgba(7,12,18,.6));
+
+article h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
 }
-.body { padding: 1rem 1.1rem 1.2rem; }
-article h4 { color: var(--texte); font-size: 1.1rem; margin-bottom: .3rem; }
-article p { color: var(--gris); font-size: .95rem; }
+
+article h4 strong {
+  color: #f4c430;
+}
+
+article p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
 
 button {
-  margin-top: .9rem;
-  padding: .55rem 1.3rem;
+  background-color: #f4c430;
+  color: #0b132b;
   border: none;
-  border-radius: 4px;
-  background: var(--or);
-  color: var(--nuit);
-  font-size: .95rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-button:hover { background: var(--or-clair); }
-button:focus-visible, a:focus-visible, input:focus-visible {
-  outline: 3px solid var(--or-clair);
-  outline-offset: 2px;
-}
-
-/* ===== Hôtels ===== */
-.stars { color: var(--or); font-size: .9rem; white-space: nowrap; }
-.city { margin-bottom: .8rem; }
-.badge {
-  position: absolute;
-  z-index: 1;
-  right: 12px;
-  bottom: 12px;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #8f2a2a;
-  color: var(--texte);
-  font-weight: 700;
-  font-size: .9rem;
-}
-.price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-}
-.price small { display: block; color: var(--gris); font-size: .8rem; }
-.price strong { font-size: 1.6rem; color: var(--or-clair); }
-.btn-offer {
-  margin-top: 0;
-  text-transform: uppercase;
-  font-size: .8rem;
-}
-
-/* ===== Photos des cartes ===== */
-.p-tunis { background-image: url("images/tunis.svg"); }
-.p-sidi { background-image: url("images/sidi.svg"); }
-.p-bizerte { background-image: url("images/bizerte.svg"); }
-.p-tabarka { background-image: url("images/tabarka.svg"); }
-.p-hammamet { background-image: url("images/hammamet.svg"); }
-.p-kairouan { background-image: url("images/kairouan.svg"); }
-.p-djerba { background-image: url("images/djerba.svg"); }
-.p-tozeur { background-image: url("images/tozeur.svg"); }
-.p-hotel1 { background-image: url("images/hotel1.svg"); }
-.p-hotel2 { background-image: url("images/hotel2.svg"); }
-.p-hotel3 { background-image: url("images/hotel3.svg"); }
-
-/* ===== Footer ===== */
-footer {
-  margin-top: 3.5rem;
-  padding: 1.5rem 1rem;
-  background: var(--nuit);
-  border-top: 1px solid var(--or);
-  color: var(--gris);
-  text-align: center;
-  font-size: .9rem;
-}
-
-/* ===== Tablette / Téléphone ===== */
-@media (max-width: 800px) {
-  .search { grid-template-columns: 1fr 1fr; margin: -2.5rem 1rem 0; }
-  .search label:first-child { grid-column: 1 / -1; }
-  .search label:nth-child(4) { grid-column: 1 / -1; }
-  .search button { grid-column: 1 / -1; padding: 1rem; }
-}
-@media (max-width: 520px) {
-  header { padding: .8rem 1rem; justify-content: center; }
-  nav { gap: 1.1rem; }
-  .hero { padding: 4rem 1rem 5rem; }
-  .cards { grid-template-columns: 1fr; }
-}
-
-/* ===== Fenêtre de réservation + messages ===== */
-[hidden] { display: none !important; }
-dialog {
-  margin: auto;
-  width: min(90%, 380px);
-  padding: 1.5rem;
-  border: 1px solid var(--or);
+  padding: 10px 15px;
   border-radius: 8px;
-  background: var(--carte);
-  color: var(--texte);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
 }
-dialog::backdrop { background: rgba(0,0,0,.7); }
-dialog h3 { margin: 0 0 1rem; border: none; color: var(--or-clair); }
-dialog label { display: block; margin-bottom: .8rem; font-size: .85rem; color: var(--gris); }
-dialog input {
-  display: block; width: 100%; margin-top: .25rem; padding: .5rem;
-  border: 1px solid var(--ligne); border-radius: 4px;
-  background: var(--fond); color: var(--texte); font-size: 1rem; color-scheme: dark;
+
+button:hover {
+  background-color: #eab308;
 }
-#modal-msg { margin-top: 1rem; color: var(--or-clair); }
-#modal-close { background: transparent; border: 1px solid var(--or); color: var(--or); margin-left: .5rem; }
-#no-result { text-align: center; color: var(--gris); margin: 2rem 1rem; }
+
+.booking-box {
+  max-width: 550px;
+  margin: 50px auto;
+  background-color: #162242;
+  padding: 25px;
+  border-radius: 14px;
+  border: 2px solid #f4c430;
+}
+
+#booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#booking-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #f8fafc;
+  font-weight: bold;
+}
+
+#booking-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background-color: #0b132b;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+#booking-message {
+  margin-top: 15px;
+  font-weight: bold;
+  text-align: center;
+}
