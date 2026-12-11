@@ -145,6 +145,3 @@ public class TripController {
         );
     }
 }
-
-
-Plaintext
