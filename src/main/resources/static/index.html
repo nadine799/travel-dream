@@ -1,60 +1,200 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Dream - Découvrez la Tunisie</title>
     <link rel="stylesheet" href="style.css">
-    <title>Travel Dream</title>
+    <style>
+        #booking-form select,
+        #review-form input,
+        #review-form select,
+        #review-form textarea {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background-color: #0b132b;
+            color: #ffffff;
+            font-size: 1rem;
+            width: 100%;
+        }
+        #review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        #review-form label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: #f8fafc;
+            font-weight: bold;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 25px;
+        }
+        .review-card {
+            background-color: #0b132b;
+            border: 1px solid #2b3a67;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        .review-stars {
+            color: #f4c430;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+    </style>
 </head>
 <body>
-<div class="topbar">Travel Dream, voyages en Tunisie — contact@traveldream.tn</div>
+
+<div class="topbar">
+    ✨ Bienvenue chez Travel Dream — Découvrez la magie de la Tunisie ✨
+</div>
 
 <header>
-    <a href="#top">Voyage Tunisie</a>
+    <a href="#">Travel Dream</a>
     <nav>
+        <a href="#destinations">Destinations</a>
         <a href="#book">Réserver</a>
-        <a href="#places">Destinations</a>
+        <a href="#reviews">Avis</a>
     </nav>
 </header>
 
-<main id="top">
+<main>
     <section class="hero">
-        <img src="/image/tunisie.jpg" alt="Tunisie" class="hero-img">
-        <h1>La Tunisie vous attend, de la mer au désert</h1>
-        <p>Découvrez des destinations dans votre pays.</p>
+        <img src="image/tunisie.jpg" alt="Tunisie" class="hero-img">
+        <h1>Travel Dream</h1>
+        <p>Explorez les plus belles destinations de Tunisie, du Nord au Sud</p>
     </section>
 
-    <section id="places">
-        <h2>Destinations</h2>
+    <section id="destinations">
+        <h2>Nos Destinations</h2>
         <div id="trips-container">Chargement des destinations...</div>
     </section>
 
     <section id="book" class="booking-box">
-        <h2>Réserver un voyage</h2>
-        <label>Catégorie d'hôtel :
-            <select id="hotelCategory" name="hotelCategory" required style="padding: 10px; border-radius: 6px; border: 1px solid #334155; background-color: #0b132b; color: #ffffff; font-size: 1rem;">
-                <option value="Hôtel 5 étoiles">Hôtel 5 étoiles (Luxe)</option>
-                <option value="Hôtel 4 étoiles">Hôtel 4 étoiles (Confort)</option>
-                <option value="Hôtel 3 étoiles">Hôtel 3 étoiles (Standard)</option>
-            </select>
-        </label>
+        <h2>Réserver votre séjour</h2>
         <form id="booking-form">
             <label>Destination :
-                <input type="text" id="destination" name="destination" placeholder="Choisissez une ville ci-dessus" required readonly>
+                <input type="text" id="destination" placeholder="Choisissez une destination ci-dessus" required>
             </label>
-            <label>Votre nom :
-                <input type="text" id="clientName" name="clientName" placeholder="Ex: Nadine" required>
+
+            <label>Catégorie d'hôtel :
+                <select id="hotelCategory">
+                    <option value="3 étoiles">3 étoiles (Confort)</option>
+                    <option value="4 étoiles" selected>4 étoiles (Supérieur)</option>
+                    <option value="5 étoiles">5 étoiles (Luxe)</option>
+                </select>
             </label>
-            <label>Votre email :
-                <input type="email" id="clientEmail" name="clientEmail" placeholder="exemple@email.com" required>
+
+            <label>Nom de l'hôtel :
+                <select id="hotelName">
+                    <option value="La Badira Hammamet">La Badira Hammamet</option>
+                    <option value="The Sindbad Hammamet">The Sindbad Hammamet</option>
+                    <option value="Dar El Jeld Hôtel & Spa">Dar El Jeld Hôtel & Spa (Tunis)</option>
+                    <option value="La Villa Bleue">La Villa Bleue (Sidi Bou Saïd)</option>
+                    <option value="La Cigale Tabarka">La Cigale Tabarka</option>
+                    <option value="Mövenpick Resort Sousse">Mövenpick Resort Sousse</option>
+                    <option value="Iberostar Kuriat Palace">Iberostar Kuriat Palace (Monastir)</option>
+                    <option value="Radisson Blu Palace Djerba">Radisson Blu Palace Djerba</option>
+                    <option value="Anantara Sahara Tozeur">Anantara Sahara Tozeur</option>
+                    <option value="Sahara Douz">Sahara Douz</option>
+                    <option value="Hôtel Sidi Driss Matmata">Hôtel Sidi Driss Matmata</option>
+                    <option value="La Kasbah Kairouan">La Kasbah Kairouan</option>
+                </select>
             </label>
+
+            <label>Type de chambre :
+                <select id="roomType">
+                    <option value="Chambre Simple">Chambre Simple</option>
+                    <option value="Chambre Double" selected>Chambre Double</option>
+                    <option value="Suite Vue Mer">Suite Vue Mer</option>
+                    <option value="Chambre Familiale">Chambre Familiale</option>
+                </select>
+            </label>
+
+            <label>Date d'arrivée :
+                <input type="date" id="checkIn" onchange="calculerDates()" required>
+            </label>
+
+            <label>Date de départ :
+                <input type="date" id="checkOut" onchange="calculerDates()" required>
+            </label>
+
+            <label>Nombre de nuits :
+                <input type="number" id="nights" value="1" min="1" onchange="calculerTotal()" required>
+            </label>
+
+            <label>Devise de paiement :
+                <select id="currency" onchange="calculerTotal()">
+                    <option value="DT">Dinar Tunisien (DT)</option>
+                    <option value="EUR">Euro (€)</option>
+                </select>
+            </label>
+
+            <label>Mode de paiement :
+                <select id="paymentMethod">
+                    <option value="Carte bancaire (Visa / Mastercard)">Carte bancaire (Visa / Mastercard)</option>
+                    <option value="Paiement sur place à l'hôtel">Paiement sur place à l'hôtel</option>
+                    <option value="Virement bancaire">Virement bancaire</option>
+                </select>
+            </label>
+
+            <label>Prix total estimé :
+                <input type="text" id="totalPrice" readonly placeholder="Sélectionnez une destination">
+            </label>
+
+            <label>Nom complet :
+                <input type="text" id="clientName" placeholder="Votre nom et prénom" required>
+            </label>
+
+            <label>Téléphone :
+                <input type="tel" id="clientPhone" placeholder="Ex: +216 20 000 000" required>
+            </label>
+
+            <label>Email :
+                <input type="email" id="clientEmail" placeholder="votre@email.com" required>
+            </label>
+
             <button type="submit">Confirmer la réservation</button>
         </form>
         <p id="booking-message"></p>
     </section>
+
+    <section id="reviews" class="booking-box">
+        <h2>Avis de nos clients</h2>
+        <form id="review-form">
+            <label>Votre nom :
+                <input type="text" id="reviewName" placeholder="Votre nom" required>
+            </label>
+
+            <label>Votre note :
+                <select id="reviewRating">
+                    <option value="5">★★★★★ (5/5 - Excellent service)</option>
+                    <option value="4">★★★★☆ (4/5 - Très bien)</option>
+                    <option value="3">★★★☆☆ (3/5 - Bien)</option>
+                    <option value="2">★★☆☆☆ (2/5 - Moyen)</option>
+                    <option value="1">★☆☆☆☆ (1/5 - À améliorer)</option>
+                </select>
+            </label>
+
+            <label>Votre avis :
+                <textarea id="reviewComment" rows="3" placeholder="Partagez votre expérience avec Travel Dream..." required></textarea>
+            </label>
+
+            <button type="submit">Publier mon avis</button>
+        </form>
+        <p id="review-message"></p>
+        <div id="reviews-list" class="reviews-grid">Chargement des avis...</div>
+    </section>
 </main>
 
 <script>
+    let prixParNuit = 0;
 
     fetch('/api/trips')
         .then(response => response.json())
@@ -73,22 +213,48 @@
                 trips.filter(t => t.region === region).forEach(trip => {
                     const article = document.createElement('article');
                     article.innerHTML = `
-                            <img src="${trip.image}" alt="${trip.title}" class="trip-img">
-                            <h4>${trip.title} — <strong>${trip.price}</strong></h4>
-                            <p>${trip.description}</p>
-                            <button type="button" onclick="choisirDestination('${trip.title} (${trip.price})')">Réserver</button>
-                        `;
+                        <img src="${trip.image}" alt="${trip.title}" class="trip-img">
+                        <h4>${trip.title} — <strong>${trip.price} / nuit</strong></h4>
+                        <p>${trip.description}</p>
+                        <button type="button" onclick="choisirDestination('${trip.title}', '${trip.price}')">Réserver</button>
+                    `;
                     grid.appendChild(article);
-
                 });
 
                 container.appendChild(grid);
             });
         });
 
-    function choisirDestination(nom) {
+    function choisirDestination(nom, prixTexte) {
         document.getElementById('destination').value = nom;
+        prixParNuit = parseInt(prixTexte);
+        calculerTotal();
         document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculerDates() {
+        const d1 = document.getElementById('checkIn').value;
+        const d2 = document.getElementById('checkOut').value;
+        if (d1 && d2) {
+            const diff = Math.round((new Date(d2) - new Date(d1)) / (1000 * 60 * 60 * 24));
+            if (diff > 0) {
+                document.getElementById('nights').value = diff;
+            }
+        }
+        calculerTotal();
+    }
+
+    function calculerTotal() {
+        const nuits = parseInt(document.getElementById('nights').value) || 1;
+        const devise = document.getElementById('currency').value;
+        if (prixParNuit > 0) {
+            const totalDT = prixParNuit * nuits;
+            if (devise === 'EUR') {
+                document.getElementById('totalPrice').value = Math.round(totalDT / 3.35) + ' €';
+            } else {
+                document.getElementById('totalPrice').value = totalDT + ' DT';
+            }
+        }
     }
 
     document.getElementById('booking-form').addEventListener('submit', function(e) {
@@ -96,9 +262,18 @@
 
         const data = {
             destination: document.getElementById('destination').value,
-            clientName: document.getElementById('clientName').value,
-            clientEmail: document.getElementById('clientEmail').value,
             hotelCategory: document.getElementById('hotelCategory').value,
+            hotelName: document.getElementById('hotelName').value,
+            roomType: document.getElementById('roomType').value,
+            checkIn: document.getElementById('checkIn').value,
+            checkOut: document.getElementById('checkOut').value,
+            nights: parseInt(document.getElementById('nights').value) || 1,
+            currency: document.getElementById('currency').value,
+            paymentMethod: document.getElementById('paymentMethod').value,
+            totalPrice: document.getElementById('totalPrice').value,
+            clientName: document.getElementById('clientName').value,
+            clientPhone: document.getElementById('clientPhone').value,
+            clientEmail: document.getElementById('clientEmail').value
         };
 
         fetch('/api/book', {
@@ -112,8 +287,52 @@
                 msg.textContent = result.message;
                 msg.style.color = '#4ade80';
                 document.getElementById('booking-form').reset();
+                prixParNuit = 0;
             });
     });
+
+    function chargerAvis() {
+        fetch('/api/reviews')
+            .then(response => response.json())
+            .then(reviews => {
+                const list = document.getElementById('reviews-list');
+                if (reviews.length === 0) {
+                    list.innerHTML = '<p>Aucun avis pour le moment. Soyez le premier à donner votre avis !</p>';
+                    return;
+                }
+                list.innerHTML = reviews.map(r => `
+                    <div class="review-card">
+                        <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                        <strong>${r.clientName}</strong>
+                        <p>${r.comment}</p>
+                    </div>
+                `).join('');
+            });
+    }
+
+    document.getElementById('review-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const data = {
+            clientName: document.getElementById('reviewName').value,
+            rating: parseInt(document.getElementById('reviewRating').value),
+            comment: document.getElementById('reviewComment').value
+        };
+        fetch('/api/reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.json())
+            .then(result => {
+                const msg = document.getElementById('review-message');
+                msg.textContent = result.message;
+                msg.style.color = '#4ade80';
+                document.getElementById('review-form').reset();
+                chargerAvis();
+            });
+    });
+
+    chargerAvis();
 </script>
 </body>
 </html>
